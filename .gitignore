@@ -1,0 +1,4 @@
+
+# PowerShell 轉譯 log（含電腦名稱與使用者名，不可進公開 repo）
+*-log.txt
+publish-*-log.txt

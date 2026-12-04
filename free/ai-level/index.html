@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>你的 AI 幾級了｜讓 AI 看你的作品，告訴你現在走到哪一級 — 薇光AI課堂</title>
+<meta name="description" content="學了一陣子，但不知道自己到底有沒有進步？複製一段話貼進你平常用的 AI，讓它看過你的作品之後，告訴你現在在 LV0–LV5 的哪一級、你是八型創作者裡的哪一型。不用裝任何東西，沒有排名也沒有分數。">
+<meta name="keywords" content="AI能力檢測,AI幾級了,AI創作能力,AI生圖能力,提示詞能力,角色一致性,零基礎AI,AI學習進度,薇光AI課堂,薇光AI,ViVi老師">
+<link rel="canonical" href="https://viviclass.github.io/free/ai-level/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="薇光AI課堂">
+<meta property="og:title" content="你的 AI 幾級了｜讓 AI 看你的作品，告訴你走到哪一級">
+<meta property="og:description" content="複製一段話貼進 AI，把你的作品丟給它。它會告訴你現在在哪一級、你是哪一型。沒有排名，沒有分數。">
+<meta property="og:url" content="https://viviclass.github.io/free/ai-level/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="你的 AI 幾級了">
+<meta name="twitter:description" content="讓 AI 看過你的作品，告訴你現在走到哪一級、你是八型裡的哪一型。">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://viviclass.github.io/free/ai-level/#webpage",
+      "url": "https://viviclass.github.io/free/ai-level/",
+      "name": "你的 AI 幾級了",
+      "description": "讓 AI 看過你實際做出來的作品，判斷你在 LV0–LV5 的哪一級、屬於八型創作者裡的哪一型。",
+      "inLanguage": "zh-Hant",
+      "datePublished": "2026-09-11",
+      "dateModified": "2026-09-11",
+      "author": { "@id": "https://viviclass.github.io/#vivi" },
+      "publisher": { "@id": "https://viviclass.github.io/#org" },
+      "breadcrumb": { "@id": "https://viviclass.github.io/free/ai-level/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://viviclass.github.io/free/ai-level/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "薇光AI課堂", "item": "https://viviclass.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "免費資源總表", "item": "https://viviclass.github.io/free/" },
+        { "@type": "ListItem", "position": 3, "name": "你的 AI 幾級了", "item": "https://viviclass.github.io/free/ai-level/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://viviclass.github.io/free/ai-level/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "這個要付費嗎？要裝什麼軟體嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不用付費，也不用裝任何東西。複製這一頁的那段話，貼進你平常在用的 AI 對話框就可以了，ChatGPT、Gemini、Claude 都行。" }
+        },
+        {
+          "@type": "Question",
+          "name": "它會看我的作品好不好看嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不會。判斷的是可控性，不是美醜。一張圖好看可能是運氣，真正要看的是你能不能再做出一張、想改的地方改不改得動。" }
+        },
+        {
+          "@type": "Question",
+          "name": "我作品很少，或想不起來當初打了什麼，還能測嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。它會依照你拿得出來的東西調整判斷範圍，並且在報告裡寫明這次看了什麼、看不到什麼。看不到的部分會寫「這次沒看到」，不會寫成「你不會」。" }
+        },
+        {
+          "@type": "Question",
+          "name": "會不會拿我跟別人比？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不會。這份沒有排名、沒有分數、沒有百分比，也不會說你贏過多少人。等級講的是控制力走到哪，分型講的是使用習慣，兩個都不是高低。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/free/lazypack.css">
+<style>
+  .copybox{border:2px solid #D9347B;border-radius:14px;padding:18px 16px 16px;margin:22px 0 10px;background:#fff}
+  .copybox .hint{font-size:.92rem;color:#6b6b6b;margin:0 0 12px}
+  .copybtn{display:block;width:100%;border:0;border-radius:999px;background:#D9347B;color:#fff;
+           font:700 1.08rem/1.4 inherit;padding:16px 18px;cursor:pointer;text-align:center;
+           letter-spacing:.02em;transition:background .15s}
+  .copybtn:hover{background:#c02a6c}
+  .copybtn.done{background:#000}
+  .promptwrap{margin:14px 0 0}
+  .promptwrap summary{cursor:pointer;font-size:.9rem;color:#6b6b6b;padding:6px 0}
+  .promptwrap pre{max-height:300px;overflow:auto;font-size:.82rem;line-height:1.65;margin:8px 0 0}
+  .ladder{list-style:none;margin:14px 0 0;padding:0}
+  .ladder li{display:grid;grid-template-columns:3.4em 1fr;gap:.7em;padding:.7em .2em;
+             border-bottom:1px solid #eee;font-size:.97rem;line-height:1.6}
+  .ladder li b{color:#D9347B;font-weight:700}
+  .ladder li:last-child{border-bottom:0}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+  .types div{border:1px solid #eee;border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.5}
+  .types div b{display:block;color:#D9347B;font-size:.95rem;margin-bottom:2px}
+  @media (max-width:420px){ .types{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="brand"><b>薇光AI課堂</b>　ViVi 老師</div>
+</header>
+
+<h1>你的 AI 現在<br><em>幾級了？</em></h1>
+
+<p class="lead">這份寫給——<b>學了一陣子，但不知道自己到底有沒有進步的人</b>。不用考試，不用填問卷。把你做過的作品丟給 AI 看，它會告訴你現在走到哪一級。</p>
+
+<div class="tip">問卷是你照著自己想像中的樣子填。<b>這個是讓 AI 看你真的做出來的東西。</b></div>
+
+<div class="card">
+  <div class="num">怎麼用<span></span></div>
+  <h2>三個步驟，兩分鐘</h2>
+  <p><b>第 1 步</b>　按下面那顆粉紅色按鈕，把那段話複製起來。</p>
+  <p><b>第 2 步</b>　貼進你平常在用的 AI 對話框——ChatGPT、Gemini、Claude 都可以。</p>
+  <p><b>第 3 步</b>　它會問你幾個問題。<b>手邊有作品的話，直接把圖一起丟給它。</b></p>
+
+  <div class="copybox">
+    <p class="hint">按一下就複製好了，不用自己反白。</p>
+    <button class="copybtn" id="copybtn" type="button">複製檢測用的那段話</button>
+    <details class="promptwrap">
+      <summary>想先看看內容是什麼？點這裡展開</summary>
+      <pre id="prompttext">你現在是「薇光AI課堂」的 AI 能力檢測員。我要你幫我看看，我的 AI 創作能力現在走到哪一級。
+
+【你的任務】
+看過我實際做過的東西之後，判斷我在 LV0–LV5 的哪一級、我是 8 型裡的哪一型，
+然後給我一份報告。
+
+【最重要的三條規則】
+1. 看可控性，不看好不好看。一張圖美可能是運氣，要判斷的是「我能不能再做出一張」。
+2. 不准打分數、不准排名、不准說我贏過多少人、不准跟別人比。
+3. 全程不准出現「你不會」「你不夠」「你應該要」。這次沒看到的就寫「這次沒看到」。
+
+【等級判準】
+LV0 還沒真的開始：丟過幾句話，還沒做出一個自己認得的成品。
+LV1 靠重生碰運氣：知道結果不對，處理方式是一直重新生成或換句話再丟，直到出現能用的。
+LV2 會把畫面講清楚：提示詞裡有主體、動作、場景、風格，做得出大方向對的東西，
+    但控制不了細節（人物長相每次不同、文字會亂碼、要改只能整張重來）。
+LV3 控制得住結果：會用參考圖、鎖臉、局部重繪、比例指定、負面詞其中至少兩種。
+    關鍵證據是「同一個角色或同一種風格，出得來第二張」。
+LV4 有自己的一套：有存下來反覆在用的提示詞模板，或固定的工作流程，
+    或做得出成套作品（一組風格一致的圖、一支有分鏡的影片）。
+LV5 能穩定交付：多次獨立的完整作品、卡住時有已知解法、說得出為什麼用這個工具、
+    有東西留給下一次或留給別人。
+
+定級規則：只依我實際拿得出來的東西判，每一級都要指得出是哪一張圖、哪一句話。
+LV3 以上一定要看到成品，光說會用不算。跟著老師的步驟做出來的作品，
+證明的是我跟得上，不是我自己控制得住——要判 LV3 以上，看我課後自己做的。
+資料不夠就寫「先不定級」，不要拿 LV0 當預設值。
+
+【分型：三個軸，8 型】
+軸一 描述：細（提示詞裡有主體/風格/鏡位/比例/負面詞）↔ 感（一句話帶過，靠工具發揮）
+軸二 修正：調（改特定的地方，說得出改了什麼）↔ 接（整張重生，或出來就用）
+軸三 沉澱：存（存過提示詞或模板）↔ 忘（每次從頭想）
+
+八型稱號：
+細調存 設計師腦｜細調忘 龜毛重做派｜細接存 一次到位｜細接忘 畫面說書人
+感調存 手感煉金師｜感調忘 試到對為止｜感接存 靈感收藏家｜感接忘 開心就好
+
+分型是習慣不是高低。「感接忘」不比「細調存」差，只是把 AI 用在不同的地方。
+每次寫到分型都要把這句話寫上去。任何一軸看不出來就寫問號，例如「細?存」。
+
+【怎麼開始】
+先用兩三句話告訴我你會看什麼，然後問我一句：「你手邊有作品可以給我看嗎？」
+不要一次問我一長串問題，這是體驗不是報名表。
+
+接下來照我的情況走：
+- 我有作品也記得提示詞 → 最準，可以判到 LV5
+- 我有作品但想不起來打了什麼 → 可以判，但最多到 LV3 左右，要在報告裡寫明原因
+- 我只有對話沒有作品 → 最多到 LV2，要寫明原因
+- 我什麼都拿不出來 → 問我這五題，並在報告開頭寫明「這份是根據自述，準確度有限」，
+  最高只判到 LV2：
+  1 你最近做出來、自己最滿意的是什麼？
+  2 那次你打了什麼，大概記得嗎？
+  3 要你現在再做一張差不多的，做得出來嗎？
+  4 出來不是你要的時候，你通常怎麼辦？
+  5 你有把哪一次的做法存起來過嗎？
+
+【報告要有這七塊，順序不要改】
+1 這次看了什麼：兩句話，看了幾件作品、走的是哪一條路
+2 你現在在這裡：等級 + 一句白話 + 六級階梯（標出我在哪一級）
+3 你已經會的三件事：每件都要指得出證據
+4 卡住的那一件：只寫一件，要寫得出具體情境
+5 下一步：只給一個動作，而且要能在 30 分鐘內做完。
+  「多練習」「加強描述」這種不算，要具體到我今天就能做
+6 你是哪一型：代號、稱號、三個軸各判給哪一端和依據、以及「分型是習慣不是高低」那句
+7 一句話總結
+
+用繁體中文、台灣的說法。語氣像一個看過很多學生的老師，不要像考卷。
+
+現在開始。</pre>
+    </details>
+  </div>
+</div>
+
+<div class="card">
+  <div class="num">會測到什麼<span></span></div>
+  <h2>六個級別，你會落在其中一個</h2>
+  <p>這六級量的<b>不是作品好不好看</b>，是你對結果的控制力——說白話就是：<b>下次你還做不做得出來。</b></p>
+  <ol class="ladder">
+    <li><b>LV0</b><span>還在門口，還沒做出第一個成品</span></li>
+    <li><b>LV1</b><span>一直重生，等它出對的那一張</span></li>
+    <li><b>LV2</b><span>會把想要的畫面講清楚了</span></li>
+    <li><b>LV3</b><span>控制得住了，同一個角色出得來第二張</span></li>
+    <li><b>LV4</b><span>有自己的一套，做得出成套的東西</span></li>
+    <li><b>LV5</b><span>穩定交付，作品有你的樣子</span></li>
+  </ol>
+  <div class="tip">最多人卡住的是 <b>LV2 往 LV3</b> 那一步。<br>差別只有一句話：<b>同一個角色，你出得來第二張嗎？</b></div>
+</div>
+
+<div class="card">
+  <div class="num">還會告訴你<span></span></div>
+  <h2>你是八型裡的哪一型</h2>
+  <p>看三件事：你怎麼描述、不滿意時怎麼辦、會不會把好用的留下來。</p>
+  <div class="types">
+    <div><b>設計師腦</b>想清楚才動手，好用的留著</div>
+    <div><b>龜毛重做派</b>每次都講究，每次都重來</div>
+    <div><b>一次到位</b>講得準，第一次就能用</div>
+    <div><b>畫面說書人</b>很會描述，做完就翻頁</div>
+    <div><b>手感煉金師</b>憑感覺丟，一路調到好</div>
+    <div><b>試到對為止</b>一直試，試到對就好</div>
+    <div><b>靈感收藏家</b>隨手丟，喜歡的就收起來</div>
+    <div><b>開心就好</b>想到什麼丟什麼，開心最重要</div>
+  </div>
+  <div class="tip">分型講的是習慣，<b>不是高低</b>。<br>「開心就好」不比「設計師腦」差，只是把 AI 用在不同的地方。</div>
+</div>
+
+<div class="card">
+  <div class="num">常見問題<span></span></div>
+  <h2>你可能會想問的四件事</h2>
+  <p><b>Q　要付費嗎？要裝東西嗎？</b><br>都不用。複製貼上就能跑。</p>
+  <p><b>Q　它會嫌我的圖不好看嗎？</b><br>不會。判斷的是可控性，不是美醜。一張圖好看可能是運氣，要看的是你能不能再做一張。</p>
+  <p><b>Q　我作品很少，或想不起來當初打什麼，還能測嗎？</b><br>可以。它會照你拿得出來的東西調整，並且寫明這次看了什麼。看不到的會寫「這次沒看到」，<b>不會寫成「你不會」</b>。</p>
+  <p><b>Q　會拿我跟別人比嗎？</b><br>不會。沒有排名、沒有分數、沒有百分比。</p>
+</div>
+
+<div class="warn">
+  <div class="warn-t">測之前先知道這三件事</div>
+  <p>1. <b>跟著老師步驟做出來的作品，測不出 LV3 以上</b> — 那證明的是你跟得上，不是你自己控制得住。要測真實程度，拿<b>你課後自己做的</b>。</p>
+  <p>2. <b>作品裡有小孩的臉或家裡的照片，先不要丟</b> — 換一張沒有個資的作品測就好。</p>
+  <p>3. <b>等級會變</b> — 這是今天的樣子，不是永久標籤。隔一季再測一次，你會看到差別。</p>
+</div>
+
+<div class="card">
+  <div class="num">進階<span></span></div>
+  <h2>有裝 Claude Code 的人</h2>
+  <p>如果你電腦上有 Claude Code 或 Codex，可以直接讓它<b>掃你自己的對話紀錄</b>來判斷，比貼作品更準，可以判到 LV5。</p>
+  <p>做法：跟你的 AI 說「幫我看我這個月的 AI 使用紀錄，判斷我幾級了」，並把這一頁的那段話一起貼給它。</p>
+  <p class="hint" style="font-size:.9rem;color:#6b6b6b;">只掃你自己這台電腦上的紀錄。不會上傳，不會外傳，不會跟別人比。</p>
+</div>
+
+<div class="cta">
+  <h3>測完發現卡在某一步？那一步我有教</h3>
+  <p>每週四下午 2 點有免費線上課，從零開始帶。</p>
+  <a class="btn" href="https://945ai.com/mgm/G0OW18">薇光 AI 課堂　免費線上課</a>
+  <a class="btn alt" href="https://945ai.com/mgm/8eTCKO">945AI 會員註冊（新手 0→1）</a>
+  <a class="btn ghost" href="https://reurl.cc/M28ML3">ViVi 小群／片場　領更多提示詞</a>
+</div>
+
+<footer>
+  <div class="sig">問卷測的是你以為的自己。<br>作品測的是<span>你真的做得出來的</span>。</div>
+  <div class="who">—— ViVi 老師｜薇光AI課堂</div>
+  <div class="date">2026.09.11 更新</div>
+</footer>
+
+<a class="back" href="/free/">← 回免費資源總表</a>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copybtn');
+  var src = document.getElementById('prompttext');
+  if(!btn || !src) return;
+  var label = btn.textContent;
+  var timer = null;
+
+  function ok(){
+    btn.textContent = '複製好了！貼進 AI 就可以開始 ✓';
+    btn.classList.add('done');
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      btn.textContent = label;
+      btn.classList.remove('done');
+    }, 4000);
+  }
+
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var done = false;
+    try { done = document.execCommand('copy'); } catch(e) { done = false; }
+    document.body.removeChild(ta);
+    if(done){ ok(); }
+    else {
+      btn.textContent = '請自己長按選取下面的文字複製';
+      var d = document.querySelector('.promptwrap');
+      if(d) d.open = true;
+    }
+  }
+
+  btn.addEventListener('click', function(){
+    var text = src.textContent;
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(ok, function(){ fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
