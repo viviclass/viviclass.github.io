@@ -1,7 +1,7 @@
 # GPT × Skill｜把每天重複做的事，變成自己的 AI 技能
 
 > 薇光AI課堂（ViVi 老師）的課後操作教學。完全沒做過 Skill 的人，跟著「想、找、拆、包、裝、測、改」七步，就能做出自己的第一個 Skill。
-> 互動版網頁：https://viviclass.github.io/gpt-skill/　｜　最後更新：2026-10-05　｜　作者：ViVi 老師（薇光AI課堂）
+> 互動版網頁：https://viviclass.app/gpt-skill/　｜　最後更新：2026-10-05　｜　作者：ViVi 老師（薇光AI課堂）
 
 **Skill 是什麼？** 可以先理解成一份 AI 看得懂的工作 SOP。把你做事的方法寫清楚，之後每次開新對話交給 AI，它就照你的方法做，不用每次重新解釋。
 
@@ -248,4 +248,4 @@ Skill 可以先理解成一份 AI 看得懂的工作 SOP。把你做事的方法
 ---
 
 薇光 AI 課堂｜GPT × Skill。不同 AI 平台對 Skill、Instructions、Project、Knowledge 等功能的支援方式可能不同，實際使用方式依各平台功能為準。
-互動版（可打勾、一鍵複製指令）：https://viviclass.github.io/gpt-skill/
+互動版（可打勾、一鍵複製指令）：https://viviclass.app/gpt-skill/

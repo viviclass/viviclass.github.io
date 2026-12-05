@@ -44,7 +44,7 @@ Claude-Session: https://claude.ai/code/session_01Y4ypLLhJuBwEaMEK7JrUpw
 
     Write-Host ''
     Write-Host '[3/3] 等 GitHub 重建網站，最多等 2 分鐘...' -ForegroundColor Cyan
-    $url = 'https://viviclass.github.io/chatgpt-2026/'
+    $url = 'https://viviclass.app/chatgpt-2026/'
     $ok = $false
     for ($i = 1; $i -le 12; $i++) {
         Start-Sleep -Seconds 10

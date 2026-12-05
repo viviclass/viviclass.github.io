@@ -1,12 +1,12 @@
 # 薇光 AI 課堂｜圖片與 10 秒口播影片提示詞工具
 
-這份教材部署在既有的 `viviclass/viviclass.github.io` GitHub Pages 儲存庫下，**不覆蓋原有網站首頁**。
+這份教材部署在既有的 `viviclass/viviclass.app` GitHub Pages 儲存庫下，**不覆蓋原有網站首頁**。
 
 ## 學員網址
 
-- 圖片提示詞： https://viviclass.github.io/ai-prompt-studio/image/
-- 10 秒影片提示詞： https://viviclass.github.io/ai-prompt-studio/video/
-- 教學入口： https://viviclass.github.io/ai-prompt-studio/
+- 圖片提示詞： https://viviclass.app/ai-prompt-studio/image/
+- 10 秒影片提示詞： https://viviclass.app/ai-prompt-studio/video/
+- 教學入口： https://viviclass.app/ai-prompt-studio/
 
 ## 內容與使用方式
 

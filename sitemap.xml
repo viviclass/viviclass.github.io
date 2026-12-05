@@ -2,119 +2,119 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://viviclass.github.io/</loc>
+    <loc>https://viviclass.app/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/chatgpt-2026/</loc>
+    <loc>https://viviclass.app/chatgpt-2026/</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://viviclass.github.io/chatgpt-2026/cover.jpg</image:loc>
+      <image:loc>https://viviclass.app/chatgpt-2026/cover.jpg</image:loc>
       <image:caption>ChatGPT 2026 最新更新實戰懶人包｜薇光AI課堂</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://viviclass.github.io/gpt-skill/</loc>
+    <loc>https://viviclass.app/gpt-skill/</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://viviclass.github.io/gpt-skill/vivi-share.jpg</image:loc>
+      <image:loc>https://viviclass.app/gpt-skill/vivi-share.jpg</image:loc>
       <image:caption>GPT × Skill｜不用每次重新教 GPT｜薇光AI課堂</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://viviclass.github.io/notion-ai-vault/</loc>
+    <loc>https://viviclass.app/notion-ai-vault/</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://viviclass.github.io/notion-ai-vault/img/s4-11.jpg</image:loc>
+      <image:loc>https://viviclass.app/notion-ai-vault/img/s4-11.jpg</image:loc>
       <image:caption>存進 Notion 的 AI 提示詞成品頁，欄位由 AI 自動填好</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://viviclass.github.io/notion-ai-vault/img/m6.jpg</image:loc>
+      <image:loc>https://viviclass.app/notion-ai-vault/img/m6.jpg</image:loc>
       <image:caption>ChatGPT 手機 App 外掛程式目錄中的 Notion 與新增按鈕</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://viviclass.github.io/notion-ai-vault/img/s1-3.jpg</image:loc>
+      <image:loc>https://viviclass.app/notion-ai-vault/img/s1-3.jpg</image:loc>
       <image:caption>Notion 重新導向白畫面，需按「或者在瀏覽器中繼續」</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://viviclass.github.io/gpts-alternative/</loc>
+    <loc>https://viviclass.app/gpts-alternative/</loc>
     <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://viviclass.github.io/gpts-alternative/og-card.jpg</image:loc>
+      <image:loc>https://viviclass.app/gpts-alternative/og-card.jpg</image:loc>
       <image:caption>GPTs 建不了了？提示詞庫替代方案｜薇光AI課堂</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://viviclass.github.io/free/</loc>
+    <loc>https://viviclass.app/free/</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://viviclass.github.io/free/og-card.jpg</image:loc>
+      <image:loc>https://viviclass.app/free/og-card.jpg</image:loc>
       <image:caption>ViVi 老師｜免費資源總表｜薇光AI課堂</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://viviclass.github.io/free/ai-label/</loc>
+    <loc>https://viviclass.app/free/ai-label/</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/free/ai-workflow/</loc>
+    <loc>https://viviclass.app/free/ai-workflow/</loc>
     <lastmod>2026-08-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/free/line-voom-backup/</loc>
+    <loc>https://viviclass.app/free/line-voom-backup/</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/vivi-post/</loc>
+    <loc>https://viviclass.app/vivi-post/</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/img-spec/</loc>
+    <loc>https://viviclass.app/img-spec/</loc>
     <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/cut/</loc>
+    <loc>https://viviclass.app/cut/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/cut/audio/</loc>
+    <loc>https://viviclass.app/cut/audio/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/cut/help/</loc>
+    <loc>https://viviclass.app/cut/help/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://viviclass.github.io/jimeng-ai/</loc>
+    <loc>https://viviclass.app/jimeng-ai/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

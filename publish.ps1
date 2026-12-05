@@ -42,7 +42,7 @@ Write-Host '      上傳完成。' -ForegroundColor Green
 Write-Host ''
 Write-Host '[3/3] 等 GitHub 重建網站，最多等 2 分鐘...' -ForegroundColor Cyan
 
-$url = 'https://viviclass.github.io/notion-ai-vault/'
+$url = 'https://viviclass.app/notion-ai-vault/'
 $ok = $false
 for ($i = 1; $i -le 12; $i++) {
     Start-Sleep -Seconds 10
