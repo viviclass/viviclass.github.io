@@ -31,3 +31,7 @@ src/tailwind.config.vibe.json
 *.njsproj
 *.sln
 *.sw?
+
+# 金鑰與環境變數（不要上傳）
+.env
+.env.*
