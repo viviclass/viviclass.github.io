@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<!-- 945AI｜120 堂線上課 老師上課月曆 v2｜2026-12-17 建立（v2：老師在網頁點名字登記；12-18 改每堂 2 小時） -->
+<!-- 上架位置：viviclass.app/945ai-schedule/index.html -->
+<!-- 後台：945AI 排班 Google 試算表＋Apps Script（apps-script/945ai-登記程式_v1.gs）。網頁讀寫都經過 Apps Script。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>945AI 120 堂線上課｜2027 年 1–3 月老師上課月曆</title>
+<meta name="description" content="945AI 120 堂線上課 2027 年 1–3 月老師上課月曆：每天哪位老師上課、幾點上課。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbe7ef">
+<style>
+  :root{
+    --bg:#fdf7f9; --card:#ffffff; --ink:#3a3a3a; --muted:#9a8fa0; --line:#f1e4ea;
+    --accent:#c2557f; --accent-soft:#fbe7ef; --today:#c2557f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 12px 40px}
+  header{text-align:center;padding:10px 6px 14px}
+  .brand{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:4px 12px;font-weight:700}
+  h1{font-size:22px;line-height:1.35;margin:10px 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin:0}
+  .demo{margin:12px auto 0;max-width:520px;background:#fff4d6;color:#7f6000;border:1px solid #f3dc97;
+    border-radius:12px;padding:8px 12px;font-size:13px;text-align:center}
+  .demo[hidden]{display:none}
+
+  .tabs{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:15px;font-weight:700;padding:9px 0;width:30%;max-width:150px;border-radius:14px;cursor:pointer}
+  .tab small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab.on small{color:#fde3ee}
+
+  .who{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .who::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:0;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;
+    cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+  .chip.all{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip.on{box-shadow:inset 0 0 0 2px currentColor}
+  .who.filtering .chip:not(.on):not(.all){opacity:.35}
+
+  .cal{background:var(--card);border-radius:18px;padding:10px 6px 8px;
+    box-shadow:0 4px 18px rgba(194,85,127,.08)}
+  .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .dow div{text-align:center;font-size:12px;color:var(--muted);padding:2px 0 6px;font-weight:700}
+  .dow div:nth-child(6),.dow div:nth-child(7){color:var(--accent)}
+  .day{min-height:74px;border-radius:10px;background:#fcfafb;padding:4px 3px;cursor:pointer;
+    display:flex;flex-direction:column;gap:2px;overflow:hidden}
+  .day.blank{background:transparent;cursor:default}
+  .day.has{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .day .n{font-size:13px;font-weight:700;line-height:1;padding:2px 3px 3px}
+  .day.today .n{color:#fff;background:var(--today);border-radius:999px;align-self:flex-start;padding:3px 6px}
+  .pill{display:block;border-radius:6px;font-size:10.5px;line-height:1.25;padding:2px 1px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-align:center;letter-spacing:-.02em}
+  .pill b{display:none;font-weight:800;opacity:.7;margin-right:3px}
+  .grid.filtering .pill.dim{display:none}
+  .grid.filtering .day:not(.match){opacity:.45}
+
+  h2{font-size:16px;margin:22px 4px 10px}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;gap:12px;align-items:flex-start;
+    box-shadow:0 2px 10px rgba(194,85,127,.06);scroll-margin-top:12px}
+  .row.flash{animation:flash 1.4s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 2px 10px rgba(194,85,127,.06)}}
+  .row .d{flex:0 0 58px;text-align:center;line-height:1.1}
+  .row .d .md{font-size:18px;font-weight:800}
+  .row .d .wd{font-size:12px;color:var(--muted)}
+  .row .s{flex:1;display:flex;flex-direction:column;gap:6px}
+  .slot{display:flex;align-items:center;gap:8px;font-size:15px}
+  .slot .t{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;width:96px;white-space:nowrap}
+  .slot .tg{border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px}
+  .empty{text-align:center;color:var(--muted);font-size:14px;background:var(--card);border-radius:14px;padding:18px}
+  .err{text-align:center;color:#a63d2f;font-size:14px;background:#fff;border-radius:14px;padding:14px;margin-top:10px}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px;line-height:1.7}
+  footer button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--accent);
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+  @media (min-width:640px){
+    h1{font-size:28px}
+    .day{min-height:96px;padding:6px 5px}
+    .pill{font-size:12px;padding:3px 5px;text-align:left}
+    .pill b{display:inline}
+    .dow,.grid{gap:5px}
+  }
+
+  .me{background:var(--card);border-radius:16px;padding:10px 10px 4px;margin:0 0 10px;box-shadow:0 2px 10px rgba(194,85,127,.06)}
+  .me .lb{font-size:13px;font-weight:800;color:var(--accent);padding:0 4px 6px}
+  .me .lb span{color:var(--muted);font-weight:600}
+  .who{padding:2px 2px 8px}
+  .chip.mine{box-shadow:inset 0 0 0 2px currentColor}
+  .who.chosen .chip:not(.mine){opacity:.45}
+  .pill.mine{box-shadow:inset 0 0 0 1.5px currentColor}
+  .day.mine .n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+  .mask{position:fixed;inset:0;background:rgba(40,20,30,.35);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+  .mask[hidden]{display:none}
+  .sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 24px rgba(0,0,0,.12);animation:up .2s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+  .sheet h3{margin:0 0 4px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+  .sheet h3 button{appearance:none;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+  .sheet .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .srow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line)}
+  .srow .t{font-variant-numeric:tabular-nums;font-weight:800;width:104px;font-size:15px;white-space:nowrap}
+  .srow .ns{flex:1;display:flex;flex-wrap:wrap;gap:5px;min-height:26px;align-items:center}
+  .srow .ns .tg{border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px}
+  .srow .ns .no{color:var(--muted);font-size:14px}
+  .act{appearance:none;border:0;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;cursor:pointer;min-width:92px;background:var(--accent);color:#fff}
+  .act.cancel{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .act[disabled]{background:#eee;color:#999;box-shadow:none;cursor:default}
+  .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:#3a3a3a;color:#fff;border-radius:999px;padding:10px 18px;
+    font-size:14px;font-weight:700;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap}
+  .toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">945AI ・ 120 堂線上課</span>
+    <h1>2027 年 1–3 月 老師上課月曆</h1>
+    <p class="sub">每堂 2 小時・台灣時間・先選你的名字，再點日期登記</p>
+    <p class="demo" id="demo" hidden>預覽用示範資料，按了不會寫進排班表。</p>
+  </header>
+
+  <section class="me">
+    <div class="lb" id="meLabel">我是：<span>選一次就會記住</span></div>
+    <div class="who" id="who"></div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="cal">
+    <div class="dow"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <h2 id="listTitle">本月上課一覽</h2>
+  <div class="list" id="list"></div>
+  <div class="err" id="err" hidden></div>
+
+  <footer>
+    <div id="stamp">讀取中…</div>
+    <div>登記會直接寫進 945AI 排班試算表。一個時段最多兩位老師。</div>
+    <button type="button" id="reload">重新整理</button>
+  </footer>
+</div>
+
+<div class="mask" id="mask" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h3><span id="sTitle"></span><button type="button" id="sClose" aria-label="關閉">×</button></h3>
+    <p class="hint" id="sHint"></p>
+    <div id="sRows"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===== 設定：Apps Script 部署好後，把「網頁應用程式網址」貼在這裡 ===== */
+const API = "https://script.google.com/macros/s/AKfycbzROAQwt6mlvKws3a2WfsjhzT4Q0EClPqZ5lDlR9MII5xVaNgWiU34DIsH5Al0aWAJPGA/exec";
+const YEAR = 2027;
+const MONTHS = [1, 2, 3];
+
+/* 老師顏色：跟排班試算表一樣 */
+const TEACHERS = [
+  { name: "ViVi",        short: "ViVi",   bg: "#F9D5E5", fg: "#A23B6B" },
+  { name: "KING",        short: "KING",   bg: "#CFE2F3", fg: "#1F5C99" },
+  { name: "台北阿凱",     short: "阿凱",    bg: "#D9EAD3", fg: "#38761D" },
+  { name: "專案Phoebe",   short: "Phoebe", bg: "#E3D7F3", fg: "#5B3F99" },
+  { name: "田紫彤(怡雯)", short: "怡雯",    bg: "#FCE5CD", fg: "#B45F06" },
+  { name: "麵包",         short: "麵包",    bg: "#FFF2CC", fg: "#7F6000" },
+  { name: "林雅君",       short: "雅君",    bg: "#D0EEEB", fg: "#0E6E66" },
+  { name: "AJ阿鉀",       short: "阿鉀",    bg: "#F8D3CC", fg: "#A63D2F" },
+  { name: "晴媽",         short: "晴媽",    bg: "#E6EBC9", fg: "#5F6B12" },
+  { name: "辛琦",         short: "辛琦",    bg: "#EADFD6", fg: "#6B4B3A" }
+];
+const OTHER = { bg: "#EEEEEE", fg: "#555555" };
+const WD = ["日","一","二","三","四","五","六"];
+const TIMES = ["10:00","14:00","20:00"];
+const RANGE = t => t + "–" + String(+t.slice(0,2) + 2).padStart(2,"0") + t.slice(2); /* 每堂 2 小時 */
+
+/* 示範資料（還沒接上、或網址加 ?demo=1 時才用；按了只改畫面） */
+const DEMO_TAKEN = [
+  ["2027-01-04","14:00","KING"],["2027-01-06","20:00","ViVi"],["2027-01-08","20:00","林雅君"],
+  ["2027-01-12","10:00","台北阿凱"],["2027-01-14","20:00","麵包"],["2027-01-16","14:00","專案Phoebe"],
+  ["2027-01-19","20:00","辛琦"],["2027-01-21","20:00","AJ阿鉀"],["2027-01-23","10:00","晴媽"],
+  ["2027-01-26","20:00","田紫彤(怡雯)"],["2027-01-26","20:00","晴媽"],
+  ["2027-02-01","20:00","ViVi"],["2027-02-03","14:00","KING"],["2027-02-09","20:00","麵包"],
+  ["2027-03-01","20:00","ViVi"],["2027-03-03","14:00","KING"],["2027-03-10","20:00","專案Phoebe"]
+];
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const key = (y,m,d) => `${y}-${pad(m)}-${pad(d)}`;
+const tInfo = name => TEACHERS.find(t => t.name === name) || { name, short: name, ...OTHER };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDemo = new URLSearchParams(location.search).has("demo") || !API;
+
+let slots = {};      // "2027-01-04" -> [{time, names:[]}]
+let month = 1;
+let me = "";
+let openDay = null;
+let busy = false;
+try { me = localStorage.getItem("945ai-me") || ""; } catch(e) {}
+if (!TEACHERS.some(t => t.name === me)) me = "";
+
+function setSlots(list){
+  slots = {};
+  for (const s of list) (slots[s.date] ||= []).push({ time: s.time, names: (s.names || []).slice(0, 2) });
+  for (const k in slots) slots[k].sort((a,b) => a.time.localeCompare(b.time));
+}
+
+/* 示範用：自己做出 1–3 月每天 3 個時段 */
+let demoList = null;
+function demoData(){
+  if (!demoList){
+    demoList = [];
+    for (const m of MONTHS){
+      const days = new Date(YEAR, m, 0).getDate();
+      for (let d = 1; d <= days; d++) for (const t of TIMES)
+        demoList.push({ date: key(YEAR,m,d), time: t, names: DEMO_TAKEN.filter(x => x[0]===key(YEAR,m,d) && x[1]===t).map(x => x[2]) });
+    }
+  }
+  return { ok: true, slots: demoList };
+}
+function demoChange(req){
+  const s = demoList.find(x => x.date===req.date && x.time===req.time);
+  if (req.action === "add"){
+    if (s.names.includes(req.name)) return { ok:true, msg:"已經登記過了" };
+    if (s.names.length >= 2) return { ok:false, msg:"這個時段已經有兩位老師了" };
+    s.names.push(req.name); return { ok:true, msg:"登記好了" };
+  }
+  s.names = s.names.filter(n => n !== req.name); return { ok:true, msg:"取消好了" };
+}
+
+function stamp(){
+  const n = new Date();
+  $("stamp").textContent = `最後讀取：${n.getMonth()+1}/${n.getDate()} ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+}
+
+async function load(){
+  $("err").hidden = true;
+  $("stamp").textContent = "讀取中…";
+  try{
+    let res;
+    if (isDemo){ $("demo").hidden = false; res = demoData(); }
+    else {
+      const r = await fetch(API + (API.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.msg || "read");
+    setSlots(res.slots);
+  }catch(e){
+    $("err").hidden = false;
+    $("err").textContent = "排班表暫時讀不到，請稍後按「重新整理」。";
+  }
+  stamp();
+  render();
+  if (openDay) renderSheet();
+}
+
+async function change(action, date, time){
+  if (busy || !me) return;
+  busy = true; renderSheet();
+  const req = { action, name: me, date, time };
+  let res;
+  try{
+    if (isDemo){ res = demoChange(req); res.slots = demoList; }
+    else {
+      const r = await fetch(API, { method: "POST", body: JSON.stringify(req) });
+      if (!r.ok) throw new Error(r.status);
+      res = await r.json();
+    }
+    if (res.slots) setSlots(res.slots);
+    toast(res.ok ? `${res.msg}：${+date.slice(5,7)}/${+date.slice(8,10)} ${time}` : res.msg);
+  }catch(e){
+    toast("沒有成功，請檢查網路再按一次");
+  }
+  busy = false;
+  stamp(); render(); renderSheet();
+}
+
+let tTimer;
+function toast(text){
+  $("toast").textContent = text; $("toast").hidden = false;
+  clearTimeout(tTimer); tTimer = setTimeout(() => $("toast").hidden = true, 2600);
+}
+
+const myCount = () => Object.values(slots).flat().filter(s => s.names.includes(me)).length;
+
+function renderWho(){
+  $("who").className = "who" + (me ? " chosen" : "");
+  $("who").innerHTML = TEACHERS.map(t =>
+    `<button class="chip${me===t.name?" mine":""}" data-t="${esc(t.name)}" style="background:${t.bg};color:${t.fg}">${esc(t.name)}</button>`).join("");
+  $("meLabel").innerHTML = me
+    ? `我是：${esc(me)} <span>・已登記 ${myCount()} 堂・點別的名字可換人</span>`
+    : `我是：<span>點你的名字（選一次就會記住）</span>`;
+}
+
+function renderTabs(){
+  $("tabs").innerHTML = MONTHS.map(m => {
+    const n = Object.keys(slots).filter(k => +k.slice(5,7)===m).reduce((a,k) => a + slots[k].filter(s => s.names.length).length, 0);
+    return `<button class="tab${m===month?" on":""}" data-m="${m}">${m} 月<small>${n} 堂已排</small></button>`;
+  }).join("");
+}
+
+function renderGrid(){
+  const first = new Date(YEAR, month-1, 1);
+  const days = new Date(YEAR, month, 0).getDate();
+  const lead = (first.getDay()+6) % 7;
+  const now = new Date(); const todayKey = key(now.getFullYear(), now.getMonth()+1, now.getDate());
+  let h = "";
+  for (let i=0;i<lead;i++) h += `<div class="day blank"></div>`;
+  for (let d=1; d<=days; d++){
+    const k = key(YEAR,month,d), list = slots[k] || [];
+    let mine = false;
+    const pills = list.flatMap(s => s.names.map(n => {
+      const t = tInfo(n); if (n===me) mine = true;
+      return `<span class="pill${n===me?" mine":""}" style="background:${t.bg};color:${t.fg}"><b>${s.time.slice(0,2)}</b>${esc(t.short)}</span>`;
+    })).join("");
+    const taken = list.some(s => s.names.length);
+    h += `<div class="day${taken?" has":""}${k===todayKey?" today":""}${mine?" mine":""}" data-k="${k}"><span class="n">${d}</span>${pills}</div>`;
+  }
+  $("grid").innerHTML = h;
+}
+
+function renderList(){
+  const keys = Object.keys(slots).filter(k => +k.slice(5,7)===month).sort();
+  const rows = keys.map(k => {
+    const list = slots[k].filter(s => s.names.length);
+    if (!list.length) return "";
+    const dt = new Date(k+"T00:00:00");
+    return `<div class="row" data-k="${k}"><div class="d"><div class="md">${+k.slice(5,7)}/${+k.slice(8,10)}</div><div class="wd">週${WD[dt.getDay()]}</div></div>
+      <div class="s">${list.map(s => `<div class="slot"><span class="t">${RANGE(s.time)}</span>${s.names.map(n => {const t=tInfo(n); return `<span class="tg" style="background:${t.bg};color:${t.fg}">${esc(n)}</span>`;}).join("")}</div>`).join("")}</div></div>`;
+  }).join("");
+  $("listTitle").textContent = `${month} 月上課一覽`;
+  $("list").innerHTML = rows || `<div class="empty">這個月還沒有老師登記</div>`;
+}
+
+function renderSheet(){
+  if (!openDay) { $("mask").hidden = true; return; }
+  const dt = new Date(openDay+"T00:00:00");
+  $("sTitle").textContent = `${+openDay.slice(5,7)}/${+openDay.slice(8,10)}（${WD[dt.getDay()]}）`;
+  $("sHint").textContent = me ? `用「${me}」登記，點一下就好，再點一次可取消。` : "先在上面「我是」點你的名字，才能登記。";
+  const list = slots[openDay] || [];
+  $("sRows").innerHTML = list.length ? list.map(s => {
+    const mine = me && s.names.includes(me), full = s.names.length >= 2;
+    const names = s.names.length ? s.names.map(n => {const t=tInfo(n); return `<span class="tg" style="background:${t.bg};color:${t.fg}">${esc(n)}</span>`;}).join("") : `<span class="no">還沒有人</span>`;
+    let btn;
+    if (!me) btn = `<button class="act" disabled>登記</button>`;
+    else if (mine) btn = `<button class="act cancel" data-a="remove" data-t="${s.time}"${busy?" disabled":""}>取消登記</button>`;
+    else if (full) btn = `<button class="act" disabled>已滿</button>`;
+    else btn = `<button class="act" data-a="add" data-t="${s.time}"${busy?" disabled":""}>${busy?"處理中…":"登記"}</button>`;
+    return `<div class="srow"><span class="t">${RANGE(s.time)}</span><div class="ns">${names}</div>${btn}</div>`;
+  }).join("") : `<p class="hint">這天沒有上課時段。</p>`;
+  $("mask").hidden = false;
+}
+
+function render(){ renderWho(); renderTabs(); renderGrid(); renderList(); }
+
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; month = +b.dataset.m; render(); });
+$("who").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  me = me === b.dataset.t ? "" : b.dataset.t;
+  try { me ? localStorage.setItem("945ai-me", me) : localStorage.removeItem("945ai-me"); } catch(err) {}
+  render(); if (openDay) renderSheet();
+});
+$("grid").addEventListener("click", e => { const d = e.target.closest(".day:not(.blank)"); if (!d) return; openDay = d.dataset.k; renderSheet(); });
+$("list").addEventListener("click", e => { const r = e.target.closest(".row"); if (!r) return; openDay = r.dataset.k; renderSheet(); });
+$("sRows").addEventListener("click", e => { const b = e.target.closest(".act[data-a]"); if (!b || b.disabled) return; change(b.dataset.a, openDay, b.dataset.t); });
+$("sClose").addEventListener("click", () => { openDay = null; renderSheet(); });
+$("mask").addEventListener("click", e => { if (e.target === $("mask")) { openDay = null; renderSheet(); } });
+$("reload").addEventListener("click", load);
+
+(() => { const n = new Date(); if (n.getFullYear()===YEAR && MONTHS.includes(n.getMonth()+1)) month = n.getMonth()+1; })();
+load();
+</script>
+</body>
+</html>
